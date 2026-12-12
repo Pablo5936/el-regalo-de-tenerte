@@ -1,0 +1,621 @@
+/* =========================================
+   SORPRESA 03 — 15 DE DICIEMBRE
+   Nuestra historia
+   ========================================= */
+
+/* CONFIGURACIÓN GENERAL */
+
+.sorpresa-15 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 40px;
+  padding-bottom: 35px;
+}
+
+.sorpresa-15:has(#pantalla-historia:not([hidden])) {
+  justify-content: flex-start;
+}
+
+#inicio-historia,
+#pantalla-historia {
+  width: 100%;
+  max-width: 420px;
+}
+
+.sorpresa-15 .encabezado {
+  margin-bottom: 25px;
+}
+
+.sorpresa-15 h1 {
+  font-size: clamp(45px, 12vw, 65px);
+  line-height: 1.15;
+  margin-top: 12px;
+}
+
+/* =========================================
+   BOTÓN DE REGRESO AL CALENDARIO
+   ========================================= */
+
+.boton-regreso-calendario {
+  position: fixed;
+  top: 10px;
+  left: max(15px, calc(50% - 235px));
+  z-index: 10;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--dorado);
+  border-radius: 50%;
+  background: #241B18E6;
+  color: var(--dorado-claro);
+  text-decoration: none;
+  box-shadow: 0 3px 8px #0005;
+  transition: transform 0.2s ease;
+}
+
+.boton-regreso-calendario svg {
+  width: 21px;
+  height: 21px;
+}
+
+.boton-regreso-calendario:active {
+  transform: scale(0.9);
+}
+
+.boton-regreso-calendario:focus-visible {
+  outline: 2px solid var(--dorado-claro);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   PANTALLA DE BIENVENIDA
+   ========================================= */
+
+.album-historia {
+  display: block;
+  width: 100%;
+  max-width: 370px;
+  height: auto;
+  margin: 15px auto 20px;
+  filter: drop-shadow(0 10px 15px #0008);
+  animation: flotar-album 5s ease-in-out infinite;
+}
+
+.mensaje-inicio {
+  font-size: 24px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.35;
+  text-shadow: 0 2px 6px #000;
+}
+
+#btn-comenzar-historia {
+  margin: 22px auto 0;
+  font-size: 20px;
+}
+
+/* =========================================
+   LÍNEA DEL TIEMPO
+   ========================================= */
+
+.indicacion-historia {
+  font-size: 18px;
+  font-style: italic;
+  color: var(--dorado-claro);
+  margin-bottom: 35px;
+  text-shadow: 0 2px 5px #000;
+}
+
+.linea-tiempo {
+  position: relative;
+  width: 100%;
+  padding: 5px 0 35px;
+}
+
+/* LÍNEA DORADA CENTRAL */
+
+.linea-tiempo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 43%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg,
+      transparent,
+      #FFD58A 5%,
+      #FFD58A 95%,
+      #C5A46D);
+  box-shadow:
+    0 0 8px #FFD58A,
+    0 0 18px #FFAA3655;
+}
+
+/* =========================================
+   RECUERDOS INDIVIDUALES
+   ========================================= */
+
+.recuerdo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 39% 51%;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 42px;
+}
+
+.recuerdo:last-child {
+  margin-bottom: 0;
+}
+
+/* CORAZONES DE LA LÍNEA DEL TIEMPO */
+
+.nodo-recuerdo {
+  position: absolute;
+  top: 20px;
+  left: 43%;
+  z-index: 3;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+  color: var(--dorado-claro);
+  background: #382015;
+  border: 1px solid var(--dorado-claro);
+  border-radius: 50%;
+  box-shadow:
+    0 0 8px #FFD58A,
+    0 0 14px #FFAA3655;
+  font-size: 19px;
+}
+
+/* FOTOGRAFÍAS POLAROID */
+
+.foto-recuerdo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 6px 6px 23px;
+  border: none;
+  transform: rotate(-4deg);
+  transition: transform 0.3s ease;
+}
+
+.recuerdo:nth-child(even) .foto-recuerdo {
+  transform: rotate(3deg);
+}
+
+.foto-recuerdo:active {
+  transform: rotate(0deg) scale(0.97);
+}
+
+.foto-recuerdo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1px;
+}
+
+.foto-recuerdo .cinta {
+  width: 42%;
+  height: 15px;
+  top: -7px;
+}
+
+.foto-recuerdo .corazon {
+  font-size: 24px;
+  right: 8px;
+  bottom: 0;
+}
+
+/* =========================================
+   TARJETAS DE LOS RECUERDOS
+   ========================================= */
+
+.tarjeta-recuerdo,
+.papel-cierre {
+  position: relative;
+  background-color: var(--crema);
+  background-image:
+    linear-gradient(#FFF5DF66, #FFF5DF66),
+    url("../../assets/images/textura-papel.png");
+  background-size: cover;
+  color: #382015;
+  border-radius: 3px;
+  box-shadow: 0 6px 16px #0008;
+}
+
+.tarjeta-recuerdo {
+  padding: 12px 10px 15px;
+}
+
+.fecha-recuerdo {
+  display: block;
+  color: #701F2B;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.lugar-recuerdo {
+  display: inline-block;
+  padding: 3px 9px;
+  margin-bottom: 7px;
+  background: var(--burdeos);
+  color: var(--crema);
+  font-size: 15px;
+  font-weight: 600;
+  font-style: italic;
+  border-radius: 2px;
+}
+
+.titulo-recuerdo {
+  font-size: 22px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.05;
+}
+
+.texto-recuerdo {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  font-style: italic;
+}
+
+/* SEPARADORES DEL PAPEL */
+
+.separador-papel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 8px auto;
+  color: var(--burdeos);
+  font-size: 20px;
+}
+
+.separador-papel::before,
+.separador-papel::after {
+  content: "";
+  width: 27px;
+  height: 1px;
+  background: #A17A43;
+}
+
+/* =========================================
+   CIERRE ROMÁNTICO
+   ========================================= */
+
+.cierre-historia {
+  position: relative;
+  width: 100%;
+  padding-top: 10px;
+}
+
+.corazon-terminal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  margin: -30px 0 22px;
+  margin-left: calc(43% - 21.5px);
+  position: relative;
+  z-index: 3;
+  border-radius: 50%;
+  background: #382015;
+  border: 2px solid var(--dorado-claro);
+  color: var(--dorado-claro);
+  font-size: 30px;
+  box-shadow:
+    0 0 12px #FFD58A,
+    0 0 25px #FFAA3666;
+}
+
+.titulo-cierre {
+  position: relative;
+  display: inline-block;
+  font-family: var(--fuente-titulo);
+  color: var(--crema);
+  font-size: clamp(40px, 11vw, 60px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 5px auto 30px;
+  text-shadow: 0 3px 8px #0008;
+}
+
+.titulo-cierre::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  right: 0;
+  width: 65%;
+  height: 4px;
+  background: #A5202B;
+  border-radius: 65%;
+  transform: rotate(-3deg);
+}
+
+/* FOTOGRAFÍA FINAL */
+
+.composicion-final {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.foto-final {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 72%;
+  max-width: 280px;
+  margin: 0 auto;
+  padding: 9px 9px 30px;
+  border: none;
+  transform: rotate(-4deg);
+}
+
+.foto-final img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.corazon-dorado-final {
+  position: absolute;
+  z-index: 1;
+  width: 45%;
+  right: -5px;
+  top: 30%;
+  pointer-events: none;
+  animation: latido-historia 3s ease-in-out infinite;
+}
+
+/* DEDICATORIA FINAL */
+
+.papel-cierre {
+  padding: 22px 18px 15px;
+  margin: 0 auto;
+  max-width: 360px;
+}
+
+.papel-cierre p {
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.firma-final {
+  position: relative;
+  display: inline-block;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(43px, 12vw, 60px);
+  color: var(--crema);
+  margin: 25px auto 15px;
+  text-shadow: 0 2px 6px #000;
+}
+
+.firma-final::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 10%;
+  width: 80%;
+  height: 4px;
+  background: #A5202B;
+  border-radius: 65%;
+  transform: rotate(-4deg);
+}
+
+.volver-calendario {
+  margin: 20px auto 0;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+/* =========================================
+   VISOR DE FOTOGRAFÍAS
+   ========================================= */
+
+.visor-fotos {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: calc(100% - 40px);
+  max-width: 450px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: 35px 10px 15px;
+  border: none;
+  background: transparent;
+  color: var(--crema);
+}
+
+.visor-fotos::backdrop {
+  background: #120B08ED;
+  backdrop-filter: blur(7px);
+}
+
+.cerrar-visor {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: var(--dorado-claro);
+  font-size: 35px;
+  line-height: 1;
+}
+
+.foto-ampliada {
+  padding: 9px 9px 15px;
+  width: 100%;
+}
+
+.foto-ampliada img {
+  display: block;
+  width: 100%;
+  max-height: 68dvh;
+  object-fit: contain;
+}
+
+#titulo-foto {
+  color: #382015;
+  font-size: 22px;
+  font-style: italic;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* =========================================
+   ANIMACIONES
+   ========================================= */
+
+.revelar.pendiente {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.revelar {
+  transition:
+    opacity 0.85s ease,
+    transform 0.85s ease;
+}
+
+.revelar.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#pantalla-historia {
+  animation: aparecer-historia 0.8s ease both;
+}
+
+@keyframes aparecer-historia {
+
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flotar-album {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes latido-historia {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   RESPONSIVE PARA MÓVILES
+   ========================================= */
+
+@media (max-width: 390px) {
+
+  .recuerdo {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-left: 35px;
+    margin-bottom: 35px;
+  }
+
+  .linea-tiempo::before {
+    left: 10px;
+  }
+
+  .nodo-recuerdo {
+    left: 10px;
+  }
+
+  .corazon-terminal {
+    margin-left: -11.5px;
+  }
+
+  .foto-recuerdo {
+    width: 75%;
+    max-width: 230px;
+    margin: 0 auto;
+  }
+
+  .tarjeta-recuerdo {
+    padding: 15px;
+  }
+
+  .titulo-recuerdo {
+    font-size: 25px;
+  }
+
+  .texto-recuerdo {
+    font-size: 19px;
+  }
+
+  .mensaje-inicio {
+    font-size: 21px;
+  }
+
+  .papel-cierre p {
+    font-size: 21px;
+  }
+
+  #btn-comenzar-historia,
+  .volver-calendario {
+    font-size: 18px;
+  }
+
+}
+
+/* =========================================
+   ACCESIBILIDAD
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .album-historia,
+  .corazon-dorado-final,
+  #pantalla-historia {
+    animation: none !important;
+  }
+
+  .revelar {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+}

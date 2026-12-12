@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#241B18">
+
+  <title>El regalo de tenerte</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="musica.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ELEMENTOS DECORATIVOS -->
+
+  <div id="particulas" aria-hidden="true"></div>
+
+  <!-- PANTALLA DE BIENVENIDA -->
+
+  <main id="bienvenida" class="pantalla activa">
+
+    <header class="encabezado">
+      <p class="fecha">DICIEMBRE · 2026</p>
+
+      <h1>El regalo de tenerte</h1>
+
+      <div class="separador">♡</div>
+    </header>
+
+    <div class="polaroid portada">
+      <span class="cinta"></span>
+
+      <img src="assets/images/portada.webp.jpg" alt="Un recuerdo de nosotros">
+
+      <span class="corazon">♡</span>
+    </div>
+
+    <div class="dedicatoria">
+
+      <p class="mensaje-principal">
+        De todos los regalos que podría recibir
+        esta Navidad, ninguno se compara
+        con tenerte a mi lado.
+      </p>
+
+      <div class="linea-dorada"></div>
+
+      <p class="mensaje-secundario">
+        12 días, 12 sorpresas y una historia
+        que sigue escribiéndose.
+      </p>
+
+    </div>
+
+    <button id="btn-comenzar" class="boton-principal">
+      Comienza nuestra Navidad
+      <span>›</span>
+    </button>
+
+    <p class="firma">
+      Con todo mi amor, Juan Pablo.
+    </p>
+
+  </main>
+
+  <!-- PANTALLA DEL CALENDARIO -->
+
+  <main id="calendario" class="pantalla" hidden>
+
+    <!-- BOTÓN DE INICIO -->
+
+    <button id="btn-inicio" class="boton-inicio" aria-label="Volver a la portada">
+
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+
+        <path d="M3 10L12 3L21 10" />
+        <path d="M5 9V21H19V9" />
+        <path d="M9 21V14H15V21" />
+
+      </svg>
+
+    </button>
+
+    <header class="encabezado">
+      <p class="fecha">NUESTRA NAVIDAD · 2026</p>
+
+      <h1>El regalo de tenerte</h1>
+
+      <div class="separador">♡</div>
+
+      <p class="subtitulo">
+        12 días · 12 sorpresas · Nuestra historia
+      </p>
+    </header>
+
+    <!-- Las doce casillas se crearán con JavaScript -->
+
+    <section id="casillas" class="cuadricula" aria-label="Calendario de Adviento">
+    </section>
+
+    <!-- PROGRESO -->
+
+    <section class="progreso">
+
+      <p id="texto-progreso">
+        0 de 12 sorpresas descubiertas
+      </p>
+
+      <div class="barra-progreso" role="progressbar" aria-label="Sorpresas descubiertas" aria-valuemin="0"
+        aria-valuemax="12" aria-valuenow="0">
+
+        <div id="relleno-progreso"></div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- VENTANA DE SORPRESAS -->
+
+  <dialog id="ventana-sorpresa" class="ventana">
+
+    <button id="btn-cerrar" class="boton-cerrar" aria-label="Cerrar">
+      ×
+    </button>
+
+    <div id="contenido-sorpresa"></div>
+
+  </dialog>
+
+  <!-- REPRODUCTOR DE MÚSICA -->
+
+  <audio id="musica-fondo" loop preload="none"></audio>
+
+</body>
+
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#241B18">
+
+  <title>Reconstruye nuestro recuerdo</title>
+
+  <script src="../../proteccion.js"></script>
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="18.css">
+
+  <script src="18.js" defer></script>
+  <script src="../../musica.js" defer></script>
+
+</head>
+
+<body>
+
+  <div id="particulas" aria-hidden="true"></div>
+
+  <!-- REGRESO AL CALENDARIO -->
+
+  <a href="../../index.html?calendario=1" class="boton-regreso-calendario" aria-label="Volver a nuestro calendario"
+    title="Volver a nuestro calendario">
+
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+
+      <path d="M16 3V7" />
+      <path d="M8 3V7" />
+      <path d="M3 10H21" />
+      <path d="M8 14H10" />
+      <path d="M14 14H16" />
+      <path d="M8 17H10" />
+      <path d="M14 17H16" />
+
+    </svg>
+
+  </a>
+
+  <main class="pantalla sorpresa-18 activa">
+
+    <!-- =================================
+             PANTALLA DE BIENVENIDA
+             ================================= -->
+
+    <section id="inicio-rompecabezas" class="escena-rompecabezas">
+
+      <header class="encabezado">
+
+        <p class="fecha">
+          18 DE DICIEMBRE · 2026
+        </p>
+
+        <div class="separador">♡</div>
+
+        <h1>
+          Reconstruye<br>
+          nuestro recuerdo
+        </h1>
+
+      </header>
+
+      <img class="imagen-rompecabezas" src="../../assets/images/rompecabezas.png"
+        alt="Rompecabezas vintage con un corazón y un lazo burdeos">
+
+      <article class="papel-rompecabezas">
+
+        <span class="esquina superior-izquierda">❧</span>
+        <span class="esquina superior-derecha">❧</span>
+        <span class="esquina inferior-izquierda">❧</span>
+        <span class="esquina inferior-derecha">❧</span>
+
+        <p>
+
+          Cada momento contigo es una
+          pieza de nuestra historia.<br>
+
+          Hoy quiero que reconstruyas
+          uno de nuestros recuerdos.
+
+        </p>
+
+        <div class="separador-papel">♡</div>
+
+      </article>
+
+      <button id="btn-comenzar" class="boton-principal">
+
+        Reconstruye nuestro recuerdo
+        <span>›</span>
+
+      </button>
+
+    </section>
+
+    <!-- =================================
+             PANTALLA DEL JUEGO
+             ================================= -->
+
+    <section id="pantalla-rompecabezas" class="escena-rompecabezas" hidden>
+
+      <header class="encabezado">
+
+        <p class="fecha">
+          18 DE DICIEMBRE · 2026
+        </p>
+
+        <div class="separador">♡</div>
+
+        <h1>
+          Reconstruye<br>
+          nuestro recuerdo
+        </h1>
+
+      </header>
+
+      <article class="papel-rompecabezas instrucciones-juego">
+
+        <p>
+
+          Toca dos piezas para intercambiarlas
+          y vuelve a formar nuestra fotografía.
+
+        </p>
+
+      </article>
+
+      <!-- TABLERO -->
+
+      <div class="marco-tablero">
+
+        <div id="tablero-rompecabezas" aria-label="Rompecabezas de nueve piezas">
+
+          <!-- Piezas generadas con JavaScript -->
+
+        </div>
+
+      </div>
+
+      <!-- ESTADÍSTICAS -->
+
+      <div class="estadisticas-juego">
+
+        <div class="estadistica">
+
+          <span class="icono-estadistica">⇄</span>
+
+          <div>
+
+            <p>Movimientos:</p>
+
+            <strong id="contador-movimientos">
+              0
+            </strong>
+
+          </div>
+
+        </div>
+
+        <div class="estadistica">
+
+          <span class="icono-estadistica">☆</span>
+
+          <div>
+
+            <p>Mejor resultado:</p>
+
+            <strong id="mejor-resultado">
+              —
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- CONTROLES DEL JUEGO -->
+
+      <div class="controles-rompecabezas">
+
+        <button id="btn-mezclar" class="boton-juego">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+
+            <path d="M3 6h3c5 0 7 12 12 12h3" />
+            <path d="M17 14l4 4-4 4" />
+            <path d="M3 18h3c2 0 4-3 6-6" />
+            <path d="M14 8c1-2 2-2 4-2h3" />
+            <path d="M17 2l4 4-4 4" />
+
+          </svg>
+
+          Mezclar
+
+        </button>
+
+        <button id="btn-vista-previa" class="boton-juego">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+
+            <circle cx="8" cy="8" r="1.5" />
+
+            <path d="M3 17l5-5 4 4 4-6 5 7" />
+
+          </svg>
+
+          Vista previa
+
+        </button>
+
+      </div>
+
+      <p id="estado-rompecabezas" aria-live="polite">
+
+        Selecciona la primera pieza.
+
+      </p>
+
+      <button id="btn-finalizar" class="boton-principal" disabled>
+
+        ¡Listo!
+        <span>›</span>
+
+      </button>
+
+    </section>
+
+    <!-- =================================
+             PANTALLA DE CIERRE ROMÁNTICO
+             ================================= -->
+
+    <section id="final-rompecabezas" class="escena-rompecabezas" hidden>
+
+      <header class="encabezado">
+
+        <p class="fecha">
+          18 DE DICIEMBRE · 2026
+        </p>
+
+        <div class="separador">♡</div>
+
+        <h1>
+          Todas las piezas<br>
+          encajan
+        </h1>
+
+      </header>
+
+      <!-- FOTOGRAFÍA COMPLETA -->
+
+      <div class="composicion-foto-final">
+
+        <div class="polaroid foto-final-rompecabezas">
+
+          <span class="cinta"></span>
+
+          <img src="../../assets/images/foto-rompecabezas.jpeg" alt="Nuestro recuerdo juntos en el puente">
+
+          <span class="corazon">♡</span>
+
+        </div>
+
+        <img class="corazon-final-rompecabezas" src="../../assets/images/corazon-dorado.png" alt="">
+
+      </div>
+
+      <div class="felicitacion-rompecabezas">
+
+        ¡Lo has conseguido!
+
+      </div>
+
+      <p id="resultado-final" class="resultado-final">
+      </p>
+
+      <!-- DEDICATORIA -->
+
+      <article class="papel-rompecabezas dedicatoria-final">
+
+        <span class="esquina superior-izquierda">❧</span>
+        <span class="esquina superior-derecha">❧</span>
+        <span class="esquina inferior-izquierda">❧</span>
+        <span class="esquina inferior-derecha">❧</span>
+
+        <p>
+
+          Como las piezas de este rompecabezas,
+          cada momento que hemos vivido juntos
+          forma parte de algo mucho más bonito:
+          nuestra historia.
+
+        </p>
+
+        <p>
+
+          Y no cambiaría ninguna de sus piezas.
+
+        </p>
+
+        <div class="separador-papel">♡</div>
+
+      </article>
+
+      <p class="firma-final">
+
+        Te amo, mi niña.
+
+      </p>
+
+      <a href="../../index.html?calendario=1" class="boton-principal volver-calendario">
+
+        Volver a nuestro calendario
+        <span>›</span>
+
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- =================================
+         VISOR DE LA FOTOGRAFÍA ORIGINAL
+         ================================= -->
+
+  <dialog id="visor-rompecabezas" class="visor-rompecabezas" aria-labelledby="titulo-visor">
+
+    <button id="btn-cerrar-visor" class="cerrar-visor" aria-label="Cerrar vista previa">
+
+      ×
+
+    </button>
+
+    <div class="polaroid foto-visor">
+
+      <img src="../../assets/images/foto-rompecabezas.jpeg" alt="Fotografía original completa del rompecabezas">
+
+      <p id="titulo-visor">
+
+        Nuestro recuerdo ♡
+
+      </p>
+
+    </div>
+
+    <button id="btn-continuar-juego" class="boton-principal">
+
+      Continuar jugando
+      <span>›</span>
+
+    </button>
+
+  </dialog>
+
+</body>
+
+</html>

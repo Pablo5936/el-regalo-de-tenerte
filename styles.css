@@ -1,0 +1,778 @@
+/* =========================================
+   EL REGALO DE TENERTE
+   Navidad 2026
+   ========================================= */
+
+/* TIPOGRAFÍAS */
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+/* VARIABLES */
+
+:root {
+  --crema: #F3E5D2;
+  --dorado: #C5A46D;
+  --dorado-claro: #FFD58A;
+  --burdeos: #701F2B;
+  --marron: #241B18;
+
+  --fuente-titulo: 'Great Vibes', cursive;
+  --fuente-texto: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--crema);
+  font-family: var(--fuente-texto);
+  background-color: var(--marron);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    url("assets/images/fondo-navidad.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--dorado-claro);
+  outline-offset: 5px;
+}
+
+/* PANTALLAS */
+
+.pantalla {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 500px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 22px 24px 28px;
+  text-align: center;
+}
+
+.pantalla.activa {
+  animation: aparecer 1.2s ease both;
+}
+
+#bienvenida {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ENCABEZADOS */
+
+.encabezado {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.fecha {
+  color: var(--dorado-claro);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(36px, 10.5vw, 58px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--crema);
+  text-shadow: 0 3px 12px #0008;
+}
+
+.separador {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: var(--dorado);
+  font-size: 28px;
+  margin-top: 5px;
+}
+
+.separador::before,
+.separador::after {
+  content: "";
+  width: 55px;
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent,
+      var(--dorado),
+      transparent);
+}
+
+/* FOTOGRAFÍA POLAROID */
+
+.polaroid {
+  position: relative;
+  background-color: var(--crema);
+  background-image:
+    url("assets/images/textura-papel.png");
+  background-size: cover;
+  padding: 9px 9px 27px;
+  border-radius: 3px;
+  box-shadow: 0 10px 24px #0009;
+}
+
+.portada {
+  width: 72%;
+  max-width: 265px;
+  transform: rotate(-2deg);
+  margin: 0 auto 24px;
+}
+
+.portada img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1px;
+}
+
+/* CINTA ADHESIVA */
+
+.cinta {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 35%;
+  height: 22px;
+  z-index: 2;
+  background: rgba(224, 187, 129, 0.85);
+  background-image:
+    url("assets/images/textura-papel.png");
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 3px #0002;
+  clip-path: polygon(0 5%, 98% 0%, 96% 25%,
+      100% 50%, 96% 75%, 99% 100%,
+      0 96%, 3% 70%, 0 45%, 3% 20%);
+}
+
+/* CORAZÓN MANUSCRITO */
+
+.corazon {
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  font-size: 29px;
+  color: #A5202B;
+  transform: rotate(-12deg);
+}
+
+/* DEDICATORIA */
+
+.dedicatoria {
+  max-width: 340px;
+  padding: 0 6px;
+}
+
+.mensaje-principal {
+  font-size: 21px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.3;
+  text-shadow: 0 2px 6px #000;
+}
+
+.linea-dorada {
+  width: 70px;
+  height: 1px;
+  margin: 14px auto;
+  background: linear-gradient(90deg,
+      transparent,
+      var(--dorado),
+      transparent);
+}
+
+.mensaje-secundario {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.5px;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.boton-principal {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  padding: 12px 15px;
+  margin-top: 22px;
+  color: var(--crema);
+  font-size: 21px;
+  font-weight: 600;
+  font-style: italic;
+  background: linear-gradient(180deg,
+      #9C2029,
+      #580B13);
+  border: 2px solid var(--dorado-claro);
+  border-radius: 40px;
+  box-shadow:
+    0 0 16px #ffae3655,
+    inset 0 0 12px #ffae3620;
+  transition: transform 0.2s,
+    box-shadow 0.3s;
+}
+
+.boton-principal:active {
+  transform: scale(0.97);
+}
+
+.boton-principal span {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.firma {
+  margin-top: 16px;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--dorado-claro);
+}
+
+/* CALENDARIO PRINCIPAL */
+
+#calendario {
+  padding-top: 40px;
+}
+
+#calendario .encabezado {
+  margin-bottom: 25px;
+}
+
+.subtitulo {
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+
+/* =========================================
+   CONTROL GENERAL DE MÚSICA
+   ========================================= */
+
+.boton-musica {
+
+  position: fixed;
+
+  top: 10px;
+  right: max(15px, calc(50% - 235px));
+
+  z-index: 20;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 1px solid var(--dorado);
+
+  background: #241B18E6;
+  color: var(--dorado-claro);
+
+  box-shadow: 0 3px 8px #0005;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+}
+
+.boton-musica svg {
+
+  width: 21px;
+  height: 21px;
+
+}
+
+.boton-musica.reproduciendo {
+
+  background: #493324;
+
+  box-shadow:
+    0 0 8px #FFB64866,
+    0 0 15px #FFB64844;
+
+}
+
+.boton-musica:active {
+
+  transform: scale(0.9);
+
+}
+
+
+/* BOTÓN DE INICIO */
+
+.boton-inicio {
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--dorado);
+  background: #241B18AA;
+  color: var(--dorado-claro);
+  transition: transform 0.2s ease,
+    box-shadow 0.3s ease;
+}
+
+.boton-inicio svg {
+  width: 21px;
+  height: 21px;
+}
+
+.boton-inicio:active {
+  transform: scale(0.9);
+  box-shadow: 0 0 12px #ffb64888;
+}
+
+/* CUADRÍCULA */
+
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px 12px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* CASILLAS POLAROID */
+
+.casilla {
+  position: relative;
+  width: 100%;
+  padding: 6px 6px 12px;
+  border: none;
+  border-radius: 3px;
+  background-color: var(--crema);
+  background-image:
+    url("assets/images/textura-papel.png");
+  background-size: cover;
+  box-shadow: 0 5px 12px #0008;
+  transition: transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.casilla:nth-child(3n + 1) {
+  transform: rotate(-2deg);
+}
+
+.casilla:nth-child(3n) {
+  transform: rotate(2deg);
+}
+
+.casilla .cinta {
+  height: 13px;
+  top: -6px;
+  width: 42%;
+}
+
+.interior-casilla {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background-color: #382015;
+  background-image:
+    url("assets/images/fondo-casilla.png");
+  background-size: cover;
+  background-position: center;
+  color: var(--crema);
+  border-radius: 1px;
+}
+
+.numero-dia {
+  font-size: clamp(30px, 9vw, 48px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.mes-dia {
+  font-size: 14px;
+  font-style: italic;
+}
+
+.icono-casilla {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 5px;
+  color: var(--dorado-claro);
+}
+
+.icono-casilla svg {
+  width: 23px;
+  height: 23px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+/* CASILLAS DISPONIBLES */
+
+.casilla.disponible {
+  box-shadow:
+    0 0 7px var(--dorado-claro),
+    0 0 20px #ffae3688;
+  animation: resplandor 3s ease-in-out infinite;
+}
+
+.casilla.disponible .interior-casilla {
+  background-image:
+    linear-gradient(#701F2B99, #580B13BB),
+    url("assets/images/fondo-casilla.png");
+}
+
+.casilla.abierta .interior-casilla {
+  background-image:
+    linear-gradient(#233B3299, #233B32BB),
+    url("assets/images/fondo-casilla.png");
+}
+
+.casilla:active {
+  transform: scale(0.95);
+}
+
+/* CASILLA ESPECIAL DEL 24 */
+
+.casilla.especial .interior-casilla {
+  background-image:
+    linear-gradient(#701F2B99, #580B13BB),
+    url("assets/images/fondo-casilla.png");
+}
+
+.casilla.especial::after {
+  content: "✦";
+  position: absolute;
+  top: -9px;
+  right: -5px;
+  color: var(--dorado-claro);
+  font-size: 27px;
+  text-shadow: 0 0 10px #ffae36;
+}
+
+/* BARRA DE PROGRESO */
+
+.progreso {
+  margin: 25px auto 10px;
+  max-width: 320px;
+}
+
+#texto-progreso {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.barra-progreso {
+  width: 100%;
+  height: 12px;
+  padding: 2px;
+  border: 1px solid var(--dorado);
+  border-radius: 20px;
+  background: #1c100aaa;
+  overflow: hidden;
+}
+
+#relleno-progreso {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg,
+      #B98532,
+      #FFD58A);
+  transition: width 0.6s ease;
+}
+
+/* VENTANAS DE SORPRESAS */
+
+.ventana {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: calc(100% - 36px);
+  max-width: 420px;
+  max-height: 85dvh;
+  padding: 38px 24px 28px;
+  overflow-y: auto;
+  color: var(--crema);
+  border: 1px solid var(--dorado);
+  border-radius: 12px;
+  background:
+    linear-gradient(#241B18CC, #241B18CC),
+    url("assets/images/fondo-casilla.png") center / cover;
+  box-shadow: 0 15px 50px #0009;
+  text-align: center;
+}
+
+.ventana::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+}
+
+.boton-cerrar {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 30px;
+  color: var(--dorado-claro);
+}
+
+#contenido-sorpresa {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* PARTÍCULAS DORADAS */
+
+#particulas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.particula {
+  position: absolute;
+  bottom: -10px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--dorado-claro);
+  box-shadow: 0 0 8px #ffb648;
+  animation: flotar linear infinite;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes resplandor {
+
+  0%,
+  100% {
+    box-shadow: 0 0 7px #FFD58A,
+      0 0 15px #ffae3655;
+  }
+
+  50% {
+    box-shadow: 0 0 12px #FFD58A,
+      0 0 24px #ffae3699;
+  }
+}
+
+@keyframes flotar {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.7;
+  }
+
+  80% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* SUBRAYADOS MANUSCRITOS */
+
+h1 {
+  position: relative;
+  display: inline-block;
+}
+
+h1::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  right: 0;
+  width: 43%;
+  height: 4px;
+  background: #A5202B;
+  border-radius: 65% 35% 45% 55%;
+  transform: rotate(-3deg);
+}
+
+.firma {
+  position: relative;
+}
+
+.firma::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  right: 0;
+  width: 48%;
+  height: 3px;
+  background: #A5202B;
+  border-radius: 65% 35% 45% 55%;
+  transform: rotate(-3deg);
+}
+
+/* AJUSTE DE LA FOTOGRAFÍA */
+
+.portada {
+  width: 78%;
+  max-width: 290px;
+  padding: 9px 9px 30px;
+}
+
+.portada img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.polaroid {
+  background-image:
+    linear-gradient(rgba(255, 248, 230, 0.40),
+      rgba(255, 248, 230, 0.40)),
+    url("assets/images/textura-papel.png");
+}
+
+/* LEGIBILIDAD DE LOS TEXTOS */
+
+.dedicatoria {
+  max-width: 310px;
+}
+
+.mensaje-principal,
+.mensaje-secundario,
+.firma {
+  text-shadow:
+    0 2px 4px #000,
+    0 0 12px #000;
+}
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 375px) {
+
+  .pantalla {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .mensaje-principal {
+    font-size: 19px;
+  }
+
+  .mensaje-secundario {
+    font-size: 16px;
+  }
+
+  .boton-principal {
+    font-size: 19px;
+  }
+
+  .cuadricula {
+    gap: 14px 9px;
+  }
+
+  .mes-dia {
+    font-size: 12px;
+  }
+}
+
+/* ORDENADORES */
+
+@media (min-width: 768px) {
+
+  body::before {
+    background-size: auto 100%;
+  }
+
+  .pantalla {
+    padding-left: 45px;
+    padding-right: 45px;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

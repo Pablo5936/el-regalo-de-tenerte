@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#241B18">
+
+  <title>¿Cuánto sabes de nosotros?</title>
+
+  <script src="../../proteccion.js"></script>
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="14.css">
+
+  <script src="14.js" defer></script>
+  <script src="../../musica.js" defer></script>
+</head>
+
+<body>
+
+  <div id="particulas" aria-hidden="true"></div>
+
+  <main class="pantalla sorpresa-14 activa">
+
+    <!-- BOTÓN DE REGRESO AL CALENDARIO -->
+
+    <a href="../../index.html?calendario=1" class="boton-regreso-calendario" aria-label="Volver a nuestro calendario"
+      title="Volver a nuestro calendario">
+
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+
+        <path d="M16 3V7" />
+        <path d="M8 3V7" />
+        <path d="M3 10H21" />
+        <path d="M8 14H10" />
+        <path d="M14 14H16" />
+        <path d="M8 17H10" />
+        <path d="M14 17H16" />
+
+      </svg>
+
+    </a>
+
+    <!-- PANTALLA DE BIENVENIDA -->
+
+    <section id="inicio-juego" class="escena-juego">
+
+      <header class="encabezado">
+        <p class="fecha">
+          14 DE DICIEMBRE · 2026
+        </p>
+
+        <div class="separador">♡</div>
+
+        <h1>¿Cuánto sabes<br>de nosotros?</h1>
+      </header>
+
+      <img class="cartas-juego" src="../../assets/images/cartas-juego.png"
+        alt="Tres cartas con interrogantes y un corazón">
+
+      <p class="mensaje-inicio">
+        10 preguntas, mil recuerdos<br>
+        y una historia que solo<br>
+        tú y yo conocemos.
+      </p>
+
+      <div class="linea-dorada"></div>
+
+      <button id="btn-comenzar-juego" class="boton-principal">
+        Comenzar el juego
+        <span>›</span>
+      </button>
+
+    </section>
+
+    <!-- PANTALLA DE PREGUNTAS -->
+
+    <section id="pantalla-preguntas" class="escena-juego" hidden>
+
+      <header class="encabezado">
+
+        <p class="fecha">
+          14 DE DICIEMBRE · 2026
+        </p>
+
+        <h1>¿Cuánto sabes<br>de nosotros?</h1>
+
+        <div class="separador">♡</div>
+
+      </header>
+
+      <!-- PROGRESO DEL JUEGO -->
+
+      <div class="progreso-juego">
+
+        <p id="contador-pregunta">
+          Pregunta 1 de 10
+        </p>
+
+        <div class="barra-progreso" id="barra-juego" role="progressbar" aria-label="Progreso del juego"
+          aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+
+          <div id="relleno-juego"></div>
+
+        </div>
+
+      </div>
+
+      <!-- TARJETA DE PREGUNTA -->
+
+      <article class="tarjeta-pregunta">
+
+        <span class="adorno-tarjeta">✦</span>
+
+        <h2 id="texto-pregunta"></h2>
+
+        <div class="separador-papel">♡</div>
+
+      </article>
+
+      <!-- OPCIONES DE RESPUESTA -->
+
+      <div id="opciones-respuesta" class="opciones">
+      </div>
+
+      <!-- MENSAJE DESPUÉS DE RESPONDER -->
+
+      <div id="retroalimentacion" class="retroalimentacion" aria-live="polite" hidden>
+
+        <h3 id="estado-respuesta"></h3>
+
+        <p id="mensaje-respuesta"></p>
+
+      </div>
+
+      <!-- CONTADOR DE ACIERTOS -->
+
+      <p class="contador-aciertos">
+
+        <span>♡</span>
+
+        <span id="texto-aciertos">
+          0 aciertos
+        </span>
+
+      </p>
+
+      <button id="btn-siguiente" class="boton-principal" disabled>
+
+        <span id="texto-siguiente">
+          Siguiente pregunta
+        </span>
+
+        <span>›</span>
+
+      </button>
+
+    </section>
+
+    <!-- PANTALLA DE RESULTADOS -->
+
+    <section id="pantalla-resultado" class="escena-juego" hidden>
+
+      <header class="encabezado">
+
+        <p class="fecha">
+          14 DE DICIEMBRE · 2026
+        </p>
+
+        <div class="separador">♡</div>
+
+        <h1>¡Cuánto hemos<br>vivido!</h1>
+
+      </header>
+
+      <img class="corazon-resultado" src="../../assets/images/corazon-dorado.png" alt="Corazón dorado iluminado">
+
+      <!-- TARJETA DE PUNTUACIÓN -->
+
+      <article class="tarjeta-resultado">
+
+        <img class="lazo-resultado" src="../../assets/images/lazo-burdeos.png" alt="">
+
+        <p class="puntuacion">
+
+          <span id="resultado-aciertos">10</span>
+
+          <span class="puntuacion-total">
+            de 10
+          </span>
+
+        </p>
+
+        <p class="etiqueta-aciertos">
+          ACIERTOS
+        </p>
+
+        <div class="separador-papel">♡</div>
+
+        <p id="mensaje-resultado"></p>
+
+      </article>
+
+      <!-- DEDICATORIA FINAL -->
+
+      <div class="dedicatoria-final">
+
+        <p>
+          Y aunque algún día olvidemos las fechas,
+          los lugares o los pequeños detalles,
+          espero que nunca olvidemos lo felices
+          que somos juntos.
+        </p>
+
+        <p class="te-amo-final">Te amo mi niña.</p>
+
+      </div>
+
+      <!-- BOTONES FINALES -->
+
+      <button id="btn-reiniciar" class="boton-secundario">
+
+        ↻ Volver a jugar
+
+      </button>
+
+      <a href="../../index.html?calendario=1" class="boton-principal volver-calendario">
+
+        Volver a nuestro calendario
+
+        <span>›</span>
+
+      </a>
+
+    </section>
+
+  </main>
+
+</body>
+
+</html>

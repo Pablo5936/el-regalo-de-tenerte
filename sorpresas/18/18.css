@@ -1,0 +1,853 @@
+/* =========================================
+   SORPRESA 06 — 18 DE DICIEMBRE
+   Reconstruye nuestro recuerdo
+   ========================================= */
+
+/* CONFIGURACIÓN GENERAL */
+
+.sorpresa-18 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 40px;
+  padding-bottom: 30px;
+}
+
+.escena-rompecabezas {
+  width: 100%;
+  max-width: 390px;
+  animation: aparecer-rompecabezas 0.7s ease both;
+}
+
+.escena-rompecabezas[hidden] {
+  display: none !important;
+}
+
+.sorpresa-18 .encabezado {
+  margin-bottom: 20px;
+}
+
+.sorpresa-18 h1 {
+  font-size: clamp(36px, 10.5vw, 55px);
+  line-height: 1.12;
+  margin-top: 12px;
+}
+
+/* =========================================
+   BOTÓN DE REGRESO AL CALENDARIO
+   ========================================= */
+
+.boton-regreso-calendario {
+  position: fixed;
+  top: 10px;
+  left: max(15px, calc(50% - 235px));
+  z-index: 10;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--dorado);
+  border-radius: 50%;
+
+  background: #241B18E6;
+  color: var(--dorado-claro);
+
+  text-decoration: none;
+  box-shadow: 0 3px 8px #0005;
+  transition: transform 0.2s ease;
+}
+
+.boton-regreso-calendario svg {
+  width: 21px;
+  height: 21px;
+}
+
+.boton-regreso-calendario:active {
+  transform: scale(0.9);
+}
+
+/* =========================================
+   PANTALLA DE BIENVENIDA
+   ========================================= */
+
+.imagen-rompecabezas {
+  display: block;
+
+  width: 100%;
+  max-width: 335px;
+  height: auto;
+
+  margin: 15px auto 25px;
+
+  filter: drop-shadow(0 10px 15px #0008);
+
+  animation: flotar-rompecabezas 5s ease-in-out infinite;
+}
+
+#btn-comenzar {
+  margin: 22px auto 0;
+  font-size: 19px;
+}
+
+/* =========================================
+   TARJETAS DE PAPEL VINTAGE
+   ========================================= */
+
+.papel-rompecabezas {
+  position: relative;
+
+  width: 100%;
+  padding: 22px 18px 16px;
+
+  background-color: #F3E5D2;
+
+  background-image:
+    linear-gradient(#FFF5DF44, #FFF5DF44),
+    url("../../assets/images/textura-papel.png");
+
+  background-size: cover;
+
+  color: #382015;
+
+  border-radius: 7px;
+  box-shadow: 0 6px 15px #0008;
+}
+
+.papel-rompecabezas p {
+  font-size: 21px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ESQUINAS ORNAMENTALES */
+
+.esquina {
+  position: absolute;
+
+  color: #701F2B;
+
+  font-size: 24px;
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+.superior-izquierda {
+  top: 4px;
+  left: 4px;
+}
+
+.superior-derecha {
+  top: 4px;
+  right: 4px;
+  transform: scaleX(-1);
+}
+
+.inferior-izquierda {
+  bottom: 4px;
+  left: 4px;
+  transform: scaleY(-1);
+}
+
+.inferior-derecha {
+  bottom: 4px;
+  right: 4px;
+  transform: rotate(180deg);
+}
+
+/* SEPARADOR DE CORAZÓN */
+
+.separador-papel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin: 12px auto 0;
+
+  color: #701F2B;
+  font-size: 25px;
+}
+
+.separador-papel::before,
+.separador-papel::after {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: #701F2B;
+}
+
+/* =========================================
+   PANTALLA DEL JUEGO
+   ========================================= */
+
+#pantalla-rompecabezas .encabezado {
+  margin-bottom: 16px;
+}
+
+#pantalla-rompecabezas h1 {
+  font-size: clamp(34px, 9.5vw, 47px);
+}
+
+.instrucciones-juego {
+  padding: 12px 15px;
+  margin-bottom: 18px;
+}
+
+.instrucciones-juego p {
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+/* =========================================
+   MARCO DEL TABLERO
+   ========================================= */
+
+.marco-tablero {
+  width: 100%;
+  max-width: 305px;
+
+  margin: 0 auto;
+  padding: 5px;
+
+  border: 1px solid #FFD58A;
+  border-radius: 9px;
+
+  background: linear-gradient(135deg,
+      #B98532,
+      #FFF0BE,
+      #D7B477,
+      #8D6129);
+
+  box-shadow:
+    0 0 12px #FFB64B44,
+    0 6px 15px #0008;
+}
+
+/* =========================================
+   CUADRÍCULA DE NUEVE PIEZAS
+   ========================================= */
+
+#tablero-rompecabezas {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+
+  width: 100%;
+
+  /* JavaScript ajustará la proporción real
+       según las dimensiones de la fotografía. */
+
+  aspect-ratio: 3 / 4;
+
+  gap: 2px;
+
+  overflow: hidden;
+  border-radius: 4px;
+
+  background: #D7B477;
+}
+
+/* PIEZAS INDIVIDUALES */
+
+.pieza-rompecabezas {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background-image:
+    url("../../assets/images/foto-rompecabezas.jpeg");
+
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+
+  cursor: pointer;
+
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  user-select: none;
+  -webkit-user-select: none;
+
+  transition:
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* PIEZA SELECCIONADA */
+
+.pieza-rompecabezas.seleccionada {
+  z-index: 2;
+
+  box-shadow:
+    inset 0 0 0 3px #FFD58A,
+    inset 0 0 14px #FFD58A99;
+
+  filter: brightness(1.2);
+}
+
+.pieza-rompecabezas:focus-visible {
+  z-index: 3;
+
+  outline: 3px solid #FFF0BE;
+  outline-offset: -3px;
+}
+
+.pieza-rompecabezas:active {
+  filter: brightness(1.15);
+}
+
+/* PIEZAS INTERCAMBIADAS */
+
+.pieza-rompecabezas.intercambiada {
+  animation: intercambio-pieza 0.35s ease;
+}
+
+/* =========================================
+   ROMPECABEZAS COMPLETADO
+   ========================================= */
+
+#tablero-rompecabezas.resuelto {
+  gap: 0;
+
+  background: transparent;
+
+  animation: celebrar-rompecabezas 0.8s ease;
+}
+
+#tablero-rompecabezas.resuelto .pieza-rompecabezas {
+  cursor: default;
+  box-shadow: none;
+  filter: none;
+}
+
+/* =========================================
+   ESTADÍSTICAS
+   ========================================= */
+
+.estadisticas-juego {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  margin: 18px auto 15px;
+}
+
+.estadistica {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-width: 0;
+  padding: 8px 4px;
+
+  border: 1px solid var(--dorado-claro);
+  border-radius: 15px;
+
+  background: #241B1888;
+  color: var(--crema);
+}
+
+.estadistica p {
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.estadistica strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.icono-estadistica {
+  color: var(--dorado-claro);
+  font-size: 27px;
+  line-height: 1;
+}
+
+/* =========================================
+   CONTROLES DEL JUEGO
+   ========================================= */
+
+.controles-rompecabezas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  margin: 0 auto 13px;
+}
+
+.boton-juego {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: 100%;
+  padding: 10px 5px;
+
+  border: 1px solid var(--dorado-claro);
+  border-radius: 30px;
+
+  background: linear-gradient(180deg,
+      #A52A39,
+      #650E20);
+
+  color: var(--crema);
+
+  font-family: inherit;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
+}
+
+.boton-juego svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  color: var(--dorado-claro);
+}
+
+.boton-juego:active {
+  transform: scale(0.96);
+}
+
+/* MENSAJE DE ESTADO */
+
+#estado-rompecabezas {
+  min-height: 22px;
+  margin: 8px auto;
+
+  color: var(--crema);
+
+  font-size: 16px;
+  font-style: italic;
+}
+
+/* BOTÓN FINALIZAR */
+
+#btn-finalizar {
+  margin: 10px auto 0;
+}
+
+#btn-finalizar:disabled {
+  background: #55453D;
+  color: #D8C8B3;
+  opacity: 0.55;
+
+  cursor: default;
+  box-shadow: none;
+}
+
+#btn-finalizar.habilitado {
+  animation: brillo-rompecabezas 2s ease-in-out infinite;
+}
+
+/* =========================================
+   CIERRE ROMÁNTICO
+   ========================================= */
+
+#final-rompecabezas .encabezado {
+  margin-bottom: 22px;
+}
+
+.composicion-foto-final {
+  position: relative;
+  margin: 0 auto 20px;
+}
+
+.foto-final-rompecabezas {
+  position: relative;
+  z-index: 1;
+
+  width: 72%;
+  max-width: 240px;
+
+  margin: 0 auto;
+  padding: 8px 8px 25px;
+
+  transform: rotate(-3deg);
+}
+
+.foto-final-rompecabezas img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+}
+
+.corazon-final-rompecabezas {
+  position: absolute;
+  z-index: 2;
+
+  width: 38%;
+  right: 0;
+  bottom: -5px;
+
+  pointer-events: none;
+
+  animation: latido-rompecabezas 3s ease-in-out infinite;
+}
+
+/* FELICITACIÓN */
+
+.felicitacion-rompecabezas {
+  width: 90%;
+
+  margin: 15px auto 7px;
+  padding: 8px 10px;
+
+  border: 1px solid var(--dorado-claro);
+  border-radius: 5px 15px 5px 15px;
+
+  background: linear-gradient(180deg,
+      #9A2536,
+      #650E20);
+
+  color: var(--crema);
+
+  font-size: 26px;
+  font-weight: 600;
+  font-style: italic;
+
+  box-shadow: 0 4px 12px #0006;
+
+  transform: rotate(-1deg);
+}
+
+.resultado-final {
+  color: var(--dorado-claro);
+  font-size: 16px;
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+/* DEDICATORIA FINAL */
+
+.dedicatoria-final {
+  padding: 20px 19px 14px;
+}
+
+.dedicatoria-final p {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.dedicatoria-final p+p {
+  margin-top: 12px;
+}
+
+/* FIRMA */
+
+.firma-final {
+  position: relative;
+  display: inline-block;
+
+  font-family: var(--fuente-titulo);
+
+  color: var(--crema);
+
+  font-size: clamp(39px, 11vw, 55px);
+  line-height: 1.2;
+
+  margin: 18px auto 15px;
+
+  text-shadow: 0 2px 6px #000;
+}
+
+.firma-final::after {
+  content: "";
+
+  position: absolute;
+  bottom: -5px;
+  left: 10%;
+
+  width: 80%;
+  height: 4px;
+
+  background: #A5202B;
+
+  border-radius: 65%;
+  transform: rotate(-3deg);
+}
+
+.volver-calendario {
+  margin: 12px auto 0;
+  font-size: 19px;
+  text-decoration: none;
+}
+
+/* =========================================
+   VISOR DE LA FOTOGRAFÍA ORIGINAL
+   ========================================= */
+
+.visor-rompecabezas {
+  position: fixed;
+  inset: 0;
+
+  width: calc(100% - 40px);
+  max-width: 390px;
+  max-height: 90dvh;
+
+  margin: auto;
+  padding: 35px 10px 15px;
+
+  overflow-y: auto;
+
+  border: none;
+
+  background: transparent;
+  color: var(--crema);
+
+  text-align: center;
+}
+
+.visor-rompecabezas::backdrop {
+  background: #120B08ED;
+  backdrop-filter: blur(7px);
+}
+
+.cerrar-visor {
+  position: absolute;
+  top: 0;
+  right: 8px;
+
+  background: transparent;
+  border: none;
+
+  color: var(--dorado-claro);
+
+  font-size: 35px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.foto-visor {
+  width: 100%;
+  max-width: 330px;
+
+  margin: 0 auto 20px;
+  padding: 8px 8px 15px;
+
+  transform: none;
+}
+
+.foto-visor img {
+  display: block;
+
+  width: 100%;
+  max-height: 65dvh;
+
+  object-fit: contain;
+}
+
+.foto-visor p {
+  margin-top: 12px;
+
+  color: #701F2B;
+
+  font-size: 22px;
+  font-style: italic;
+}
+
+#btn-continuar-juego {
+  margin: 0 auto;
+  font-size: 18px;
+}
+
+/* =========================================
+   ANIMACIONES
+   ========================================= */
+
+@keyframes aparecer-rompecabezas {
+
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+@keyframes flotar-rompecabezas {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+
+}
+
+@keyframes intercambio-pieza {
+
+  from {
+    filter: brightness(1.3);
+  }
+
+  to {
+    filter: brightness(1);
+  }
+
+}
+
+@keyframes celebrar-rompecabezas {
+
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.25);
+    box-shadow: 0 0 22px #FFD58A;
+  }
+
+}
+
+@keyframes latido-rompecabezas {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+
+}
+
+@keyframes brillo-rompecabezas {
+
+  0%,
+  100% {
+    box-shadow: 0 0 8px #FFD58A44;
+  }
+
+  50% {
+    box-shadow: 0 0 20px #FFD58A99;
+  }
+
+}
+
+/* =========================================
+   RESPONSIVE PARA MÓVILES
+   ========================================= */
+
+@media (max-width: 375px) {
+
+  .sorpresa-18 {
+    padding-top: 32px;
+    padding-bottom: 25px;
+  }
+
+  .sorpresa-18 h1 {
+    font-size: 36px;
+  }
+
+  #pantalla-rompecabezas h1 {
+    font-size: 34px;
+  }
+
+  .imagen-rompecabezas {
+    max-width: 280px;
+  }
+
+  .marco-tablero {
+    max-width: 270px;
+  }
+
+  .papel-rompecabezas p {
+    font-size: 19px;
+  }
+
+  .instrucciones-juego p {
+    font-size: 17px;
+  }
+
+  .estadisticas-juego {
+    gap: 8px;
+  }
+
+  .estadistica p {
+    font-size: 13px;
+  }
+
+  .estadistica strong {
+    font-size: 21px;
+  }
+
+  .boton-juego {
+    font-size: 16px;
+    gap: 5px;
+  }
+
+  .boton-juego svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .dedicatoria-final p {
+    font-size: 18px;
+  }
+
+  #btn-comenzar,
+  .volver-calendario {
+    font-size: 17px;
+  }
+
+}
+
+/* =========================================
+   ACCESIBILIDAD
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .escena-rompecabezas,
+  .imagen-rompecabezas,
+  .pieza-rompecabezas,
+  #tablero-rompecabezas,
+  .corazon-final-rompecabezas,
+  #btn-finalizar.habilitado {
+
+    animation: none !important;
+    transition: none !important;
+
+  }
+
+}

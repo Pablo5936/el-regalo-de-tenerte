@@ -1,0 +1,671 @@
+/* =========================================
+   SORPRESA 05 — 17 DE DICIEMBRE
+   Una melodía para ti
+   ========================================= */
+
+/* CONFIGURACIÓN GENERAL */
+
+.sorpresa-17 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 40px;
+  padding-bottom: 30px;
+}
+
+.escena-melodia {
+  width: 100%;
+  max-width: 390px;
+  animation: aparecer-melodia 0.7s ease both;
+}
+
+.escena-melodia[hidden] {
+  display: none !important;
+}
+
+.sorpresa-17 .encabezado {
+  margin-bottom: 20px;
+}
+
+.sorpresa-17 h1 {
+  font-size: clamp(42px, 11vw, 60px);
+  line-height: 1.12;
+  margin-top: 12px;
+}
+
+/* =========================================
+   BOTÓN DE REGRESO AL CALENDARIO
+   ========================================= */
+
+.boton-regreso-calendario {
+  position: fixed;
+  top: 10px;
+  left: max(15px, calc(50% - 235px));
+  z-index: 10;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--dorado);
+  border-radius: 50%;
+  background: #241B18E6;
+  color: var(--dorado-claro);
+  text-decoration: none;
+  box-shadow: 0 3px 8px #0005;
+  transition: transform 0.2s ease;
+}
+
+.boton-regreso-calendario svg {
+  width: 21px;
+  height: 21px;
+}
+
+.boton-regreso-calendario:active {
+  transform: scale(0.9);
+}
+
+.boton-regreso-calendario:focus-visible {
+  outline: 2px solid var(--dorado-claro);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   PANTALLA DE BIENVENIDA
+   ========================================= */
+
+/* TOCADISCOS */
+
+.composicion-tocadiscos {
+  position: relative;
+  width: 100%;
+  max-width: 370px;
+  margin: 15px auto 25px;
+  filter: drop-shadow(0 10px 15px #0008);
+  animation: flotar-tocadiscos 5s ease-in-out infinite;
+}
+
+.tocadiscos {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* FOTOGRAFÍA SOBRE LA TAPA */
+
+.foto-tocadiscos {
+  position: absolute;
+  top: 13%;
+  left: 50%;
+  width: 32%;
+  max-width: none;
+  margin: 0;
+  padding: 5px 5px 16px;
+  transform: translateX(-50%) rotate(-5deg);
+  box-shadow: 0 4px 10px #0008;
+}
+
+.foto-tocadiscos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.05;
+  object-fit: cover;
+  object-position: 45% 28%;
+}
+
+.foto-tocadiscos .cinta {
+  width: 45%;
+  height: 13px;
+  top: -6px;
+}
+
+.foto-tocadiscos .corazon {
+  font-size: 19px;
+  right: 6px;
+  bottom: 0;
+}
+
+/* TEXTO DE BIENVENIDA */
+
+.mensaje-inicio {
+  max-width: 340px;
+  margin: 0 auto;
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  text-shadow: 0 2px 6px #000;
+}
+
+#btn-comenzar-melodia {
+  margin: 22px auto 0;
+  font-size: 21px;
+}
+
+/* =========================================
+   PANTALLA DEL REPRODUCTOR
+   ========================================= */
+
+#pantalla-melodia .encabezado {
+  margin-bottom: 15px;
+}
+
+#pantalla-melodia h1 {
+  font-size: clamp(35px, 9.5vw, 48px);
+  line-height: 1.15;
+}
+
+/* =========================================
+   DISCO DE VINILO
+   ========================================= */
+
+.composicion-vinilo {
+  position: relative;
+  width: 76%;
+  max-width: 285px;
+  aspect-ratio: 1;
+  margin: 15px auto;
+}
+
+/* RESPLANDOR DORADO */
+
+.halo-vinilo {
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 18px #FFB64B77,
+    0 0 35px #FF9B2533;
+  pointer-events: none;
+}
+
+/* DISCO GIRATORIO */
+
+.disco-vinilo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+
+  animation: girar-vinilo 12s linear infinite;
+  animation-play-state: paused;
+}
+
+.disco-vinilo.reproduciendo {
+  animation-play-state: running;
+}
+
+.imagen-vinilo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* FOTOGRAFÍA CIRCULAR */
+
+.foto-vinilo {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+
+  width: 38%;
+  aspect-ratio: 1;
+
+  transform: translate(-50%, -50%);
+
+  border: 2px solid #D7B477;
+  border-radius: 50%;
+  overflow: hidden;
+
+  background: #241B18;
+}
+
+.foto-vinilo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: 45% 28%;
+}
+
+.corazon-vinilo {
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #A5202B;
+  font-size: 28px;
+  text-shadow: 0 0 3px #FFFFFF99;
+  line-height: 1;
+}
+
+/* =========================================
+   INFORMACIÓN DE LA CANCIÓN
+   ========================================= */
+
+.informacion-cancion {
+  margin: 10px auto 15px;
+}
+
+.informacion-cancion h2 {
+  color: var(--crema);
+  font-size: 29px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.15;
+  text-shadow: 0 2px 6px #000;
+}
+
+.artista {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  color: var(--dorado-claro);
+  font-size: 22px;
+  font-style: italic;
+  margin-top: 5px;
+}
+
+.artista::before,
+.artista::after {
+  content: "";
+  width: 42px;
+  height: 1px;
+
+  background: linear-gradient(90deg,
+      transparent,
+      #D7B477,
+      transparent);
+}
+
+/* =========================================
+   BARRA DE REPRODUCCIÓN
+   ========================================= */
+
+.progreso-musical {
+  width: 88%;
+  margin: 15px auto 10px;
+}
+
+#barra-musical {
+  --progreso: 0%;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  display: block;
+  width: 100%;
+  height: 9px;
+  margin: 0;
+
+  border: 1px solid var(--dorado-claro);
+  border-radius: 20px;
+
+  background: linear-gradient(90deg,
+      #FFD58A 0%,
+      #FFD58A var(--progreso),
+      #382015 var(--progreso),
+      #382015 100%);
+
+  cursor: pointer;
+}
+
+/* CONTROL DESLIZANTE — SAFARI Y CHROME */
+
+#barra-musical::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1px solid #FFF0BE;
+
+  background: #FFD58A;
+  box-shadow: 0 0 10px #FFD58A99;
+}
+
+/* CONTROL DESLIZANTE — FIREFOX */
+
+#barra-musical::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid #FFF0BE;
+
+  background: #FFD58A;
+  box-shadow: 0 0 10px #FFD58A99;
+}
+
+#barra-musical:focus-visible {
+  outline: 2px solid var(--dorado-claro);
+  outline-offset: 6px;
+}
+
+.tiempos-musicales {
+  display: flex;
+  justify-content: space-between;
+  color: var(--crema);
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+/* =========================================
+   CONTROLES MUSICALES
+   ========================================= */
+
+.controles-musicales {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 10px auto 20px;
+}
+
+.control-principal,
+.control-secundario {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+
+  padding: 0;
+
+  color: var(--dorado-claro);
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.control-principal {
+  width: 66px;
+  height: 66px;
+
+  border: 2px solid var(--dorado-claro);
+
+  background: linear-gradient(180deg,
+      #A52A39,
+      #650E20);
+
+  box-shadow: 0 0 15px #FFB64B44;
+}
+
+.control-principal svg {
+  width: 29px;
+  height: 29px;
+}
+
+.control-principal svg[hidden] {
+  display: none !important;
+}
+
+/* BOTONES SECUNDARIOS */
+
+.control-secundario {
+  width: 43px;
+  height: 43px;
+
+  border: 1px solid var(--dorado-claro);
+  background: #241B1899;
+}
+
+.control-secundario svg {
+  width: 23px;
+  height: 23px;
+}
+
+.control-principal:active,
+.control-secundario:active {
+  transform: scale(0.92);
+}
+
+.control-principal:focus-visible,
+.control-secundario:focus-visible {
+  outline: 2px solid var(--dorado-claro);
+  outline-offset: 4px;
+}
+
+#estado-audio {
+  color: var(--crema);
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+/* =========================================
+   DEDICATORIA ROMÁNTICA
+   ========================================= */
+
+.papel-melodia {
+  position: relative;
+  width: 100%;
+  padding: 22px 18px 16px;
+
+  color: #382015;
+
+  background-color: #F3E5D2;
+
+  background-image:
+    linear-gradient(#FFF5DF44, #FFF5DF44),
+    url("../../assets/images/textura-papel.png");
+
+  background-size: cover;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px #0008;
+}
+
+.papel-melodia p {
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ESQUINAS ORNAMENTALES */
+
+.esquina {
+  position: absolute;
+  color: #701F2B;
+  font-size: 24px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.superior-izquierda {
+  top: 4px;
+  left: 4px;
+}
+
+.superior-derecha {
+  top: 4px;
+  right: 4px;
+  transform: scaleX(-1);
+}
+
+.inferior-izquierda {
+  bottom: 4px;
+  left: 4px;
+  transform: scaleY(-1);
+}
+
+.inferior-derecha {
+  bottom: 4px;
+  right: 4px;
+  transform: rotate(180deg);
+}
+
+/* SEPARADOR DEL PAPEL */
+
+.separador-papel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  color: #701F2B;
+  font-size: 24px;
+  margin: 12px auto 0;
+}
+
+.separador-papel::before,
+.separador-papel::after {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: #701F2B;
+}
+
+/* FIRMA FINAL */
+
+.firma-final {
+  position: relative;
+  display: inline-block;
+
+  font-family: var(--fuente-titulo);
+  color: var(--crema);
+  font-size: clamp(39px, 11vw, 55px);
+  line-height: 1.2;
+
+  margin: 18px auto 15px;
+
+  text-shadow: 0 2px 6px #000;
+}
+
+.firma-final::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 10%;
+  width: 80%;
+  height: 4px;
+
+  background: #A5202B;
+  border-radius: 65%;
+  transform: rotate(-3deg);
+}
+
+.volver-calendario {
+  margin: 15px auto 0;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+/* =========================================
+   ANIMACIONES
+   ========================================= */
+
+@keyframes aparecer-melodia {
+
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flotar-tocadiscos {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes girar-vinilo {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   RESPONSIVE PARA MÓVILES
+   ========================================= */
+
+@media (max-width: 375px) {
+
+  .sorpresa-17 {
+    padding-top: 32px;
+    padding-bottom: 25px;
+  }
+
+  .sorpresa-17 h1 {
+    font-size: 40px;
+  }
+
+  #pantalla-melodia h1 {
+    font-size: 35px;
+  }
+
+  .mensaje-inicio {
+    font-size: 21px;
+  }
+
+  .composicion-vinilo {
+    width: 72%;
+  }
+
+  .informacion-cancion h2 {
+    font-size: 26px;
+  }
+
+  .artista {
+    font-size: 20px;
+  }
+
+  .control-principal {
+    width: 59px;
+    height: 59px;
+  }
+
+  .controles-musicales {
+    gap: 20px;
+    margin-bottom: 15px;
+  }
+
+  .papel-melodia p {
+    font-size: 19px;
+  }
+
+  #btn-comenzar-melodia,
+  .volver-calendario {
+    font-size: 18px;
+  }
+
+}
+
+/* =========================================
+   ACCESIBILIDAD
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .escena-melodia,
+  .composicion-tocadiscos,
+  .disco-vinilo {
+    animation: none !important;
+  }
+
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#241B18">
+
+  <title>Nuestra historia</title>
+
+  <script src="../../proteccion.js"></script>
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="15.css">
+
+  <script src="15.js" defer></script>
+  <script src="../../musica.js" defer></script>
+
+</head>
+
+<body>
+
+  <div id="particulas" aria-hidden="true"></div>
+
+  <!-- BOTÓN DE REGRESO AL CALENDARIO -->
+
+  <a href="../../index.html?calendario=1" class="boton-regreso-calendario" aria-label="Volver a nuestro calendario"
+    title="Volver a nuestro calendario">
+
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+
+      <path d="M16 3V7" />
+      <path d="M8 3V7" />
+      <path d="M3 10H21" />
+      <path d="M8 14H10" />
+      <path d="M14 14H16" />
+      <path d="M8 17H10" />
+      <path d="M14 17H16" />
+
+    </svg>
+
+  </a>
+
+  <main class="pantalla sorpresa-15 activa">
+
+    <!-- PANTALLA DE BIENVENIDA -->
+
+    <section id="inicio-historia">
+
+      <header class="encabezado">
+
+        <p class="fecha">
+          15 DE DICIEMBRE · 2026
+        </p>
+
+        <div class="separador">♡</div>
+
+        <h1>Nuestra historia</h1>
+
+      </header>
+
+      <img class="album-historia" src="../../assets/images/album-historia.png"
+        alt="Álbum vintage de nuestros recuerdos">
+
+      <p class="mensaje-inicio">
+
+        Hay historias que merecen<br>
+        ser contadas una y otra vez.<br>
+        Esta es la nuestra.
+
+      </p>
+
+      <div class="separador">♡</div>
+
+      <button id="btn-comenzar-historia" class="boton-principal">
+
+        Recorre nuestros recuerdos
+        <span>›</span>
+
+      </button>
+
+    </section>
+
+    <!-- LÍNEA DEL TIEMPO -->
+
+    <section id="pantalla-historia" hidden>
+
+      <header class="encabezado">
+
+        <p class="fecha">
+          15 DE DICIEMBRE · 2026
+        </p>
+
+        <div class="separador">♡</div>
+
+        <h1>Nuestra historia</h1>
+
+      </header>
+
+      <p class="indicacion-historia">
+
+        Un viaje por nuestros recuerdos…
+
+      </p>
+
+      <div id="linea-tiempo" class="linea-tiempo">
+
+        <!-- Los recuerdos se generan con JavaScript -->
+
+      </div>
+
+      <!-- CIERRE ROMÁNTICO -->
+
+      <section id="cierre-historia" class="cierre-historia revelar">
+
+        <div class="corazon-terminal">♡</div>
+
+        <h2 class="titulo-cierre">
+          Y esto es solo<br>
+          el comienzo…
+        </h2>
+
+        <div class="composicion-final">
+
+          <img class="corazon-dorado-final" src="../../assets/images/corazon-dorado.png" alt="">
+
+          <button class="polaroid foto-final" type="button" id="btn-foto-final"
+            aria-label="Ampliar nuestra fotografía final">
+
+            <span class="cinta"></span>
+
+            <img src="../../assets/images/historia/recuerdo-08.jpeg" alt="Juan y Ana juntos" loading="lazy">
+
+            <span class="corazon">♡</span>
+
+          </button>
+
+        </div>
+
+        <article class="papel-cierre">
+
+          <p>
+            Y lo más bonito de nuestra historia
+            es que todavía no hemos escrito
+            nuestras mejores páginas.
+          </p>
+
+          <div class="separador-papel">♡</div>
+
+        </article>
+
+        <p class="firma-final">
+          Te amo, mi niña.
+        </p>
+
+        <a href="../../index.html?calendario=1" class="boton-principal volver-calendario">
+
+          Volver a nuestro calendario
+          <span>›</span>
+
+        </a>
+
+      </section>
+
+    </section>
+
+  </main>
+
+  <!-- VISOR DE FOTOGRAFÍAS -->
+
+  <dialog id="visor-fotos" class="visor-fotos" aria-label="Fotografía ampliada">
+
+    <button id="cerrar-visor" class="cerrar-visor" aria-label="Cerrar fotografía">
+
+      ×
+
+    </button>
+
+    <figure class="polaroid foto-ampliada">
+
+      <img id="imagen-ampliada" alt="">
+
+      <figcaption id="titulo-foto"></figcaption>
+
+    </figure>
+
+  </dialog>
+
+</body>
+
+</html>

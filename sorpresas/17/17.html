@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#241B18">
+
+  <title>Una melodía para ti</title>
+
+  <script src="../../proteccion.js"></script>
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="17.css">
+
+  <script src="17.js" defer></script>
+
+</head>
+
+<body>
+
+  <div id="particulas" aria-hidden="true"></div>
+
+  <!-- BOTÓN DE REGRESO AL CALENDARIO -->
+
+  <a href="../../index.html?calendario=1" class="boton-regreso-calendario" aria-label="Volver a nuestro calendario"
+    title="Volver a nuestro calendario">
+
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+
+      <path d="M16 3V7" />
+      <path d="M8 3V7" />
+      <path d="M3 10H21" />
+      <path d="M8 14H10" />
+      <path d="M14 14H16" />
+      <path d="M8 17H10" />
+      <path d="M14 17H16" />
+
+    </svg>
+
+  </a>
+
+  <main class="pantalla sorpresa-17 activa">
+
+    <!-- PANTALLA DE BIENVENIDA -->
+
+    <section id="inicio-melodia" class="escena-melodia">
+
+      <header class="encabezado">
+
+        <p class="fecha">
+          17 DE DICIEMBRE · 2026
+        </p>
+
+        <div class="separador">♡</div>
+
+        <h1>Una melodía<br>para ti</h1>
+
+      </header>
+
+      <!-- TOCADISCOS PERSONALIZADO -->
+
+      <div class="composicion-tocadiscos">
+
+        <img class="tocadiscos" src="../../assets/images/tocadiscos.png" alt="Tocadiscos vintage">
+
+        <div class="polaroid foto-tocadiscos">
+
+          <span class="cinta"></span>
+
+          <img src="../../assets/images/foto-melodia.jpeg" alt="Un recuerdo de nosotros">
+
+          <span class="corazon">♡</span>
+
+        </div>
+
+      </div>
+
+      <p class="mensaje-inicio">
+
+        Hay sentimientos que las palabras
+        no alcanzan a explicar.<br>
+
+        Por eso existe la música.
+
+      </p>
+
+      <div class="separador">♡</div>
+
+      <button id="btn-comenzar-melodia" class="boton-principal">
+
+        Escucha nuestra melodía
+        <span>›</span>
+
+      </button>
+
+    </section>
+
+    <!-- PANTALLA DEL REPRODUCTOR -->
+
+    <section id="pantalla-melodia" class="escena-melodia" hidden>
+
+      <header class="encabezado">
+
+        <p class="fecha">
+          17 DE DICIEMBRE · 2026
+        </p>
+
+        <div class="separador">♡</div>
+
+        <h1>
+          La canción con la que<br>
+          empezó todo
+        </h1>
+
+      </header>
+
+      <!-- DISCO DE VINILO -->
+
+      <div class="composicion-vinilo">
+
+        <div class="halo-vinilo"></div>
+
+        <div id="disco-vinilo" class="disco-vinilo">
+
+          <img class="imagen-vinilo" src="../../assets/images/vinilo.png" alt="Disco de vinilo">
+
+          <div class="foto-vinilo">
+
+            <img src="../../assets/images/foto-melodia.jpeg" alt="Nuestra fotografía">
+
+            <span class="corazon-vinilo">
+              ♡
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- INFORMACIÓN DE LA CANCIÓN -->
+
+      <div class="informacion-cancion">
+
+        <h2>Perdidos en la noche</h2>
+
+        <p class="artista">
+          Diego Torres
+        </p>
+
+      </div>
+
+      <!-- REPRODUCTOR DE AUDIO -->
+
+      <audio id="audio-melodia" preload="metadata" src="../../assets/audio/perdidos-en-la-noche.mp3">
+      </audio>
+
+      <!-- BARRA DE REPRODUCCIÓN -->
+
+      <div class="progreso-musical">
+
+        <input type="range" id="barra-musical" min="0" max="100" step="0.1" value="0"
+          aria-label="Posición de reproducción" disabled>
+
+        <div class="tiempos-musicales">
+
+          <span id="tiempo-actual">0:00</span>
+
+          <span id="tiempo-total">--:--</span>
+
+        </div>
+
+      </div>
+
+      <!-- CONTROLES MUSICALES -->
+
+      <div class="controles-musicales">
+
+        <!-- REINICIAR -->
+
+        <button id="btn-reiniciar" class="control-secundario" aria-label="Reiniciar canción" title="Reiniciar canción">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+
+            <path d="M3 12a9 9 0 1 1 3 6.7" />
+            <path d="M3 5v7h7" />
+
+          </svg>
+
+        </button>
+
+        <!-- REPRODUCIR Y PAUSAR -->
+
+        <button id="btn-reproducir" class="control-principal" aria-label="Reproducir canción">
+
+          <svg id="icono-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+            <path d="M8 4L21 12L8 20Z" />
+
+          </svg>
+
+          <svg id="icono-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+
+          </svg>
+
+        </button>
+
+        <!-- ADELANTAR 10 SEGUNDOS -->
+
+        <button id="btn-adelantar" class="control-secundario" aria-label="Adelantar diez segundos"
+          title="Adelantar diez segundos">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+
+            <path d="M21 12a9 9 0 1 0-3 6.7" />
+            <path d="M21 5v7h-7" />
+
+            <text x="12" y="15" text-anchor="middle" font-size="8" fill="currentColor" stroke="none">10</text>
+
+          </svg>
+
+        </button>
+
+      </div>
+
+      <p id="estado-audio" aria-live="polite" hidden>
+      </p>
+
+      <!-- DEDICATORIA ROMÁNTICA -->
+
+      <article class="papel-melodia">
+
+        <span class="esquina superior-izquierda">❧</span>
+        <span class="esquina superior-derecha">❧</span>
+        <span class="esquina inferior-izquierda">❧</span>
+        <span class="esquina inferior-derecha">❧</span>
+
+        <p>
+
+          La primera canción que te dediqué.<br>
+
+          La primera de muchas maneras
+          de decirte cuánto te amo.
+
+        </p>
+
+        <div class="separador-papel">♡</div>
+
+      </article>
+
+      <p class="firma-final">
+
+        Te amo, mi niña.
+
+      </p>
+
+      <a href="../../index.html?calendario=1" class="boton-principal volver-calendario">
+
+        Volver a nuestro calendario
+        <span>›</span>
+
+      </a>
+
+    </section>
+
+  </main>
+
+</body>
+
+</html>
