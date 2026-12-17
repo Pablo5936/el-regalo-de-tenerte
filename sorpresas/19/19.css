@@ -1,0 +1,781 @@
+/* =========================================
+   SORPRESA 07 — 19 DE DICIEMBRE
+   El secreto de nuestro amor
+   ========================================= */
+
+/* CONFIGURACIÓN GENERAL */
+
+.sorpresa-19 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 40px;
+  padding-bottom: 30px;
+}
+
+.escena-secreto {
+  width: 100%;
+  max-width: 390px;
+  animation: aparecer-secreto 0.6s ease both;
+}
+
+.escena-secreto[hidden] {
+  display: none !important;
+}
+
+.sorpresa-19 h1 {
+  font-size: clamp(36px, 10.5vw, 55px);
+  line-height: 1.12;
+  margin-top: 10px;
+}
+
+.sorpresa-19 .encabezado {
+  margin-bottom: 18px;
+}
+
+/* =========================================
+   BOTÓN DE REGRESO AL CALENDARIO
+   ========================================= */
+
+.boton-regreso-calendario {
+  position: fixed;
+  top: 10px;
+  left: max(15px, calc(50% - 235px));
+  z-index: 20;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--dorado);
+  border-radius: 50%;
+
+  background: #241B18E6;
+  color: var(--dorado-claro);
+
+  box-shadow: 0 3px 8px #0005;
+  text-decoration: none;
+}
+
+.boton-regreso-calendario svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* =========================================
+   CAJA FUERTE
+   ========================================= */
+
+.imagen-caja-fuerte {
+  display: block;
+  width: 100%;
+  max-width: 335px;
+  height: auto;
+  margin: 0 auto;
+
+  filter: drop-shadow(0 10px 15px #0008);
+}
+
+.caja-cerrada {
+  margin-bottom: 15px;
+  animation: flotar-caja 5s ease-in-out infinite;
+}
+
+/* =========================================
+   PAPEL VINTAGE
+   ========================================= */
+
+.papel-secreto {
+  position: relative;
+
+  width: 100%;
+  padding: 22px 18px 16px;
+
+  background-color: #F3E5D2;
+
+  background-image:
+    linear-gradient(#FFF5DF33, #FFF5DF33),
+    url("../../assets/images/textura-papel.png");
+
+  background-size: cover;
+  border-radius: 6px;
+  color: #382015;
+
+  box-shadow: 0 6px 15px #0008;
+}
+
+.papel-secreto p {
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* ORNAMENTOS */
+
+.ornamento {
+  position: absolute;
+  color: #701F2B;
+  font-size: 24px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.esquina-si {
+  top: 4px;
+  left: 4px;
+}
+
+.esquina-sd {
+  top: 4px;
+  right: 4px;
+  transform: scaleX(-1);
+}
+
+.esquina-ii {
+  bottom: 4px;
+  left: 4px;
+  transform: scaleY(-1);
+}
+
+.esquina-id {
+  bottom: 4px;
+  right: 4px;
+  transform: rotate(180deg);
+}
+
+.corazon-papel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+  margin: 10px auto;
+
+  font-size: 26px;
+  color: #701F2B;
+}
+
+.corazon-papel::before,
+.corazon-papel::after {
+  content: "";
+  width: 45px;
+  height: 1px;
+  background: #701F2B;
+}
+
+.sorpresa-19 .boton-principal {
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 19px;
+}
+
+/* =========================================
+   PANTALLA INTERACTIVA
+   ========================================= */
+
+#juego-secreto h1 {
+  font-size: clamp(34px, 9.5vw, 49px);
+}
+
+.instrucciones-secreto {
+  color: var(--crema);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.25;
+
+  margin: 0 auto 18px;
+  max-width: 330px;
+
+  text-shadow: 0 2px 6px #000;
+}
+
+/* =========================================
+   PANEL DE COMBINACIÓN
+   ========================================= */
+
+.panel-combinacion {
+  position: relative;
+
+  padding: 12px 14px 18px;
+
+  border: 3px solid #D6B16C;
+  border-radius: 15px;
+
+  background:
+    linear-gradient(135deg,
+      #8D2734,
+      #410C17,
+      #701F2B);
+
+  box-shadow:
+    inset 0 0 0 3px #69451D,
+    inset 0 0 20px #0009,
+    0 5px 15px #0009;
+}
+
+.placa-dorada {
+  margin: 0 auto 15px;
+
+  padding: 5px 8px;
+
+  max-width: 265px;
+
+  background: linear-gradient(135deg,
+      #9C682D,
+      #FFE0A1,
+      #D6AF65,
+      #B48039);
+
+  color: #382015;
+
+  border: 1px solid #FFF0BE;
+  border-radius: 5px;
+
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  box-shadow: 0 3px 6px #0008;
+}
+
+.digitos-revelados {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.digito {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 65px;
+
+  font-size: 42px;
+  font-weight: 700;
+
+  color: #E5C18A;
+  background: linear-gradient(#190D08, #382015);
+
+  border: 2px solid #C5A46D;
+  border-radius: 7px;
+
+  box-shadow:
+    inset 0 0 10px #000,
+    0 2px 4px #0008;
+}
+
+.digito.revelado {
+  color: #FFD58A;
+
+  text-shadow: 0 0 12px #FFB648;
+
+  border-color: #FFD58A;
+
+  animation: revelar-digito 0.6s ease;
+}
+
+/* =========================================
+   PROGRESO DE LOS ACERTIJOS
+   ========================================= */
+
+.progreso-acertijos {
+  margin: 18px auto;
+}
+
+.puntos-progreso {
+  position: relative;
+
+  display: flex;
+  justify-content: space-between;
+
+  width: 65%;
+  margin: 0 auto 9px;
+}
+
+.puntos-progreso::before {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+
+  height: 1px;
+
+  background: #C5A46D;
+}
+
+.punto-progreso {
+  position: relative;
+
+  width: 18px;
+  height: 18px;
+
+  background: #701F2B;
+  border: 2px solid #C5A46D;
+  border-radius: 50%;
+
+  transition: background 0.3s;
+}
+
+.punto-progreso.completo {
+  background: #FFD58A;
+  box-shadow: 0 0 12px #FFB648;
+}
+
+#contador-acertijos {
+  color: var(--crema);
+  font-size: 18px;
+  font-style: italic;
+}
+
+/* =========================================
+   TARJETA DEL ACERTIJO
+   ========================================= */
+
+.etiqueta-acertijo {
+  width: fit-content;
+
+  margin: 0 auto 15px;
+  padding: 5px 14px;
+
+  border: 1px solid #C5A46D;
+  border-radius: 5px;
+
+  background: linear-gradient(#9C2029,
+      #580B13);
+
+  color: var(--crema);
+
+  font-size: 16px;
+  font-weight: 600;
+
+  box-shadow: 0 3px 6px #0005;
+}
+
+#texto-acertijo {
+  min-height: 95px;
+  font-size: 21px;
+}
+
+#respuesta-acertijo {
+  display: block;
+  width: 100%;
+
+  padding: 11px 12px;
+
+  background: #FFF4DCB0;
+  color: #382015;
+
+  border: 1px solid #997440;
+  border-radius: 8px;
+
+  font-family: var(--fuente-texto);
+  font-size: 19px;
+
+  box-shadow: inset 0 1px 5px #0002;
+}
+
+#respuesta-acertijo:focus {
+  outline: 2px solid #B98532;
+  outline-offset: 2px;
+}
+
+#respuesta-acertijo::placeholder {
+  color: #8F7456;
+  font-style: italic;
+}
+
+#btn-comprobar {
+  margin-top: 13px;
+  font-size: 19px;
+}
+
+#mensaje-respuesta {
+  margin-top: 12px;
+  font-size: 18px;
+  min-height: 0;
+}
+
+#mensaje-respuesta:empty {
+  display: none;
+}
+
+#mensaje-respuesta.correcto {
+  color: #286044;
+}
+
+#mensaje-respuesta.incorrecto {
+  color: #8D202C;
+}
+
+.boton-pista {
+  margin: 12px auto 0;
+  padding: 5px;
+
+  border: none;
+  background: transparent;
+
+  color: #701F2B;
+
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 600;
+
+  text-decoration: underline;
+}
+
+#texto-pista {
+  margin-top: 9px;
+
+  font-size: 17px;
+  color: #701F2B;
+}
+
+#btn-siguiente-acertijo {
+  margin-top: 14px;
+}
+
+/* =========================================
+   RUEDAS DE COMBINACIÓN
+   ========================================= */
+
+.ruedas-numericas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 10px;
+  margin: 20px auto 10px;
+  padding: 12px;
+
+  background: linear-gradient(135deg,
+      #9C682D,
+      #EFD39A,
+      #A87535);
+
+  border: 2px solid #997440;
+  border-radius: 12px;
+
+  box-shadow: inset 0 0 10px #0005;
+}
+
+.rueda-numerica {
+  overflow: hidden;
+
+  background: linear-gradient(#493724,
+      #D7B477,
+      #EAD5A5,
+      #6C502F);
+
+  border: 1px solid #68451F;
+  border-radius: 6px;
+}
+
+.btn-rueda {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  min-height: 40px;
+
+  border: none;
+  background: #241B1833;
+
+  color: #382015;
+  font-size: 24px;
+  font-weight: 700;
+
+  touch-action: manipulation;
+}
+
+.btn-rueda:active {
+  background: #FFD58A88;
+}
+
+.valor-rueda {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 50px;
+
+  border-top: 1px solid #886539;
+  border-bottom: 1px solid #886539;
+
+  color: #382015;
+
+  font-size: 36px;
+  font-weight: 700;
+
+  touch-action: none;
+  user-select: none;
+}
+
+#mensaje-combinacion {
+  color: #701F2B;
+  font-size: 18px;
+}
+
+#btn-abrir-caja {
+  margin-top: 20px;
+}
+
+#btn-abrir-caja:disabled {
+  background: #55453D;
+  color: #D8C8B3;
+
+  opacity: 0.65;
+  cursor: default;
+  box-shadow: none;
+}
+
+#btn-abrir-caja.habilitado {
+  animation: brillo-boton 2s ease-in-out infinite;
+}
+
+#icono-candado {
+  font-size: 19px;
+}
+
+/* =========================================
+   REVELACIÓN DEL SECRETO
+   ========================================= */
+
+.revelacion-tesoro {
+  position: relative;
+}
+
+.caja-abierta {
+  max-width: 350px;
+
+  animation: revelar-tesoro 1s ease both;
+
+  filter: drop-shadow(0 0 18px #FFB64844);
+}
+
+.mensaje-fecha-especial {
+  margin: 0 auto 16px;
+
+  color: var(--dorado-claro);
+  font-size: 17px;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+.dedicatoria-secreto p {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.dedicatoria-secreto p+p {
+  margin-top: 13px;
+}
+
+.firma-secreto {
+  position: relative;
+  display: inline-block;
+
+  margin: 18px auto 14px;
+
+  color: var(--crema);
+  font-family: var(--fuente-titulo);
+
+  font-size: clamp(38px, 10vw, 55px);
+
+  text-shadow: 0 2px 6px #000;
+}
+
+.firma-secreto::after {
+  content: "";
+
+  position: absolute;
+  bottom: -3px;
+  left: 10%;
+
+  width: 80%;
+  height: 4px;
+
+  background: #A5202B;
+
+  border-radius: 65%;
+  transform: rotate(-3deg);
+}
+
+.volver-calendario {
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+/* =========================================
+   ANIMACIONES
+   ========================================= */
+
+@keyframes aparecer-secreto {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flotar-caja {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes revelar-digito {
+  0% {
+    transform: scale(0.85);
+    filter: brightness(1.7);
+  }
+
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes brillo-boton {
+
+  0%,
+  100% {
+    box-shadow: 0 0 8px #FFD58A44;
+  }
+
+  50% {
+    box-shadow: 0 0 20px #FFD58AAA;
+  }
+}
+
+@keyframes revelar-tesoro {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: brightness(1.8);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sacudir-panel {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25%,
+  75% {
+    transform: translateX(-6px);
+  }
+
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+.panel-combinacion.error {
+  animation: sacudir-panel 0.4s ease;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 375px) {
+
+  .sorpresa-19 {
+    padding-top: 38px;
+    padding-bottom: 25px;
+  }
+
+  .sorpresa-19 h1 {
+    font-size: 36px;
+  }
+
+  #juego-secreto h1 {
+    font-size: 34px;
+  }
+
+  .imagen-caja-fuerte {
+    max-width: 280px;
+  }
+
+  .papel-secreto p,
+  #texto-acertijo {
+    font-size: 19px;
+  }
+
+  .instrucciones-secreto {
+    font-size: 17px;
+  }
+
+  .digito {
+    min-height: 55px;
+    font-size: 34px;
+  }
+
+  .digitos-revelados {
+    gap: 6px;
+  }
+
+  .placa-dorada {
+    font-size: 13px;
+  }
+
+  .ruedas-numericas {
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .valor-rueda {
+    font-size: 30px;
+  }
+
+  .sorpresa-19 .boton-principal {
+    font-size: 17px;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .escena-secreto,
+  .caja-cerrada,
+  .caja-abierta,
+  .digito,
+  .panel-combinacion,
+  #btn-abrir-caja {
+
+    animation: none !important;
+    transition: none !important;
+
+  }
+}

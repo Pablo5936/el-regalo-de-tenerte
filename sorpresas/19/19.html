@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#241B18">
+
+  <title>El secreto de nuestro amor</title>
+
+  <script src="../../proteccion.js"></script>
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="19.css">
+
+  <script src="19.js" defer></script>
+  <script src="../../musica.js" defer></script>
+
+</head>
+
+<body>
+
+  <div id="particulas" aria-hidden="true"></div>
+
+  <!-- REGRESO AL CALENDARIO -->
+
+  <a href="../../index.html?calendario=1" class="boton-regreso-calendario" aria-label="Volver a nuestro calendario">
+
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M16 3V7 M8 3V7 M3 10H21" />
+      <path d="M8 14H10 M14 14H16 M8 17H10 M14 17H16" />
+
+    </svg>
+
+  </a>
+
+  <main class="pantalla sorpresa-19 activa">
+
+    <!-- =================================
+             PANTALLA DE BIENVENIDA
+             ================================= -->
+
+    <section id="inicio-secreto" class="escena-secreto">
+
+      <header class="encabezado">
+
+        <p class="fecha">19 DE DICIEMBRE · 2026</p>
+
+        <div class="separador">♡</div>
+
+        <h1>El secreto de<br>nuestro amor</h1>
+
+      </header>
+
+      <img class="imagen-caja-fuerte caja-cerrada" src="../../assets/images/caja-fuerte-cerrada.png"
+        alt="Caja fuerte antigua burdeos y dorada">
+
+      <article class="papel-secreto">
+
+        <span class="ornamento esquina-si">❧</span>
+        <span class="ornamento esquina-sd">❧</span>
+        <span class="ornamento esquina-ii">❧</span>
+        <span class="ornamento esquina-id">❧</span>
+
+        <p>
+          Hay secretos que merecen ser descubiertos.
+          He guardado algo muy especial para ti,
+          pero solo alguien que conozca nuestra historia
+          podrá encontrar la combinación.
+        </p>
+
+        <div class="corazon-papel">♡</div>
+
+      </article>
+
+      <button id="btn-comenzar-secreto" class="boton-principal">
+
+        Descubre nuestro secreto
+        <span>›</span>
+
+      </button>
+
+    </section>
+
+    <!-- =================================
+             PANTALLA INTERACTIVA
+             ================================= -->
+
+    <section id="juego-secreto" class="escena-secreto" hidden>
+
+      <header class="encabezado">
+
+        <p class="fecha">19 DE DICIEMBRE · 2026</p>
+
+        <div class="separador">♡</div>
+
+        <h1>Descifra<br>nuestro secreto</h1>
+
+      </header>
+
+      <p class="instrucciones-secreto">
+
+        Resuelve los 4 acertijos y descubre
+        la combinación para abrir la caja fuerte.
+
+      </p>
+
+      <!-- COMBINACIÓN SECRETA -->
+
+      <div class="panel-combinacion">
+
+        <div class="placa-dorada">
+
+          COMBINACIÓN SECRETA
+
+        </div>
+
+        <div class="digitos-revelados" aria-label="Combinación descubierta" aria-live="polite">
+
+          <div class="digito" id="digito-0">?</div>
+          <div class="digito" id="digito-1">?</div>
+          <div class="digito" id="digito-2">?</div>
+          <div class="digito" id="digito-3">?</div>
+
+        </div>
+
+      </div>
+
+      <!-- PROGRESO DE LOS ACERTIJOS -->
+
+      <div class="progreso-acertijos">
+
+        <div class="puntos-progreso" aria-hidden="true">
+
+          <span class="punto-progreso"></span>
+          <span class="punto-progreso"></span>
+          <span class="punto-progreso"></span>
+          <span class="punto-progreso"></span>
+
+        </div>
+
+        <p id="contador-acertijos" aria-live="polite">
+
+          0 de 4 acertijos resueltos
+
+        </p>
+
+      </div>
+
+      <!-- TARJETA DEL ACERTIJO -->
+
+      <article id="tarjeta-acertijo" class="papel-secreto">
+
+        <span class="ornamento esquina-si">❧</span>
+        <span class="ornamento esquina-sd">❧</span>
+        <span class="ornamento esquina-ii">❧</span>
+        <span class="ornamento esquina-id">❧</span>
+
+        <h2 id="numero-acertijo" class="etiqueta-acertijo">
+
+          ACERTIJO 1 DE 4
+
+        </h2>
+
+        <p id="texto-acertijo"></p>
+
+        <div class="corazon-papel">♡</div>
+
+        <form id="form-respuesta">
+
+          <input type="text" id="respuesta-acertijo" placeholder="Escribe tu respuesta..."
+            aria-label="Respuesta al acertijo" autocomplete="off" autocorrect="off" spellcheck="false"
+            enterkeyhint="done" required>
+
+          <button type="submit" id="btn-comprobar" class="boton-principal">
+
+            Comprobar respuesta
+            <span>›</span>
+
+          </button>
+
+        </form>
+
+        <p id="mensaje-respuesta" aria-live="polite"></p>
+
+        <button id="btn-pista" class="boton-pista" type="button">
+
+          Necesito una pista ♡
+
+        </button>
+
+        <p id="texto-pista" hidden></p>
+
+        <button id="btn-siguiente-acertijo" class="boton-principal" hidden>
+
+          Siguiente acertijo
+          <span>›</span>
+
+        </button>
+
+      </article>
+
+      <!-- MECANISMO DE APERTURA -->
+
+      <article id="tarjeta-apertura" class="papel-secreto" hidden>
+
+        <h2 class="etiqueta-acertijo">
+
+          EL ÚLTIMO PASO
+
+        </h2>
+
+        <p>
+          ¡Has descubierto los cuatro números!
+          Gira las ruedas hasta introducir
+          nuestra combinación secreta.
+        </p>
+
+        <div id="ruedas-numericas" class="ruedas-numericas">
+
+          <!-- Generadas con JavaScript -->
+
+        </div>
+
+        <p id="mensaje-combinacion" aria-live="polite"></p>
+
+      </article>
+
+      <button id="btn-abrir-caja" class="boton-principal" disabled>
+
+        <span id="icono-candado">🔒</span>
+        Abrir caja fuerte
+
+      </button>
+
+    </section>
+
+    <!-- =================================
+             CIERRE ROMÁNTICO
+             ================================= -->
+
+    <section id="final-secreto" class="escena-secreto" hidden>
+
+      <header class="encabezado">
+
+        <p class="fecha">19 DE DICIEMBRE · 2026</p>
+
+        <div class="separador">♡</div>
+
+        <h1>Mi secreto<br>siempre has sido tú</h1>
+
+      </header>
+
+      <div class="revelacion-tesoro">
+
+        <img class="imagen-caja-fuerte caja-abierta" src="../../assets/images/caja-fuerte-abierta.png"
+          alt="Caja fuerte abierta con un corazón dorado">
+
+      </div>
+
+      <p class="mensaje-fecha-especial">
+
+        12 · 03 — Nuestra fecha especial
+
+      </p>
+
+      <article class="papel-secreto dedicatoria-secreto">
+
+        <span class="ornamento esquina-si">❧</span>
+        <span class="ornamento esquina-sd">❧</span>
+        <span class="ornamento esquina-ii">❧</span>
+        <span class="ornamento esquina-id">❧</span>
+
+        <p>
+          El verdadero tesoro no está escondido
+          detrás de una combinación,
+          ni guardado bajo llave.
+        </p>
+
+        <p>
+          Mi mayor tesoro es tenerte a mi lado,
+          compartir mi vida contigo y saber que
+          todavía nos quedan infinitos momentos por vivir.
+        </p>
+
+        <div class="corazon-papel">♡</div>
+
+      </article>
+
+      <p class="firma-secreto">
+
+        Te amo, mi niña.
+
+      </p>
+
+      <a href="../../index.html?calendario=1" class="boton-principal volver-calendario">
+
+        Volver a nuestro calendario
+        <span>›</span>
+
+      </a>
+
+    </section>
+
+  </main>
+
+</body>
+
+</html>

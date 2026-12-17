@@ -78,7 +78,7 @@ const SORPRESAS = {
   16: 'Rasca y descubre',
   17: 'Una melodía para ti',
   18: 'Reconstruye nuestro recuerdo',
-  19: 'El museo de nosotros',
+  19: 'El secreto de nuestro amor',
   20: 'Nuestro universo',
   21: 'Encontrar tu otra mitad',
   22: 'Cierra los ojos y escúchame',
@@ -94,7 +94,10 @@ const RUTAS_SORPRESAS = {
   15: 'sorpresas/15/15.html',
   16: 'sorpresas/16/16.html',
   17: 'sorpresas/17/17.html',
-  18: 'sorpresas/18/18.html'
+  18: 'sorpresas/18/18.html',
+  19: 'sorpresas/19/19.html',
+  20: 'sorpresas/20/20.html',
+  21: 'sorpresas/21/21.html'
 }
 
 /* ALMACENAMIENTO DEL PROGRESO */
